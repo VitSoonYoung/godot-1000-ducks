@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfk7vrp847bm2"]
+
+[ext_resource type="ArrayMesh" uid="uid://crqaavjrl26n1" path="res://mesh_duck.tres" id="1_brpaj"]
+
+[node name="Duck" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("1_brpaj")
+skeleton = NodePath("")

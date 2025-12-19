@@ -1,0 +1,90 @@
+[gd_scene load_steps=12 format=3 uid="uid://1a2b5pvu5nd2"]
+
+[ext_resource type="Script" uid="uid://dyws71kdfbeo2" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cfk7vrp847bm2" path="res://duck_mesh_instance_3d.tscn" id="1_ig7tw"]
+[ext_resource type="ArrayMesh" uid="uid://crqaavjrl26n1" path="res://mesh_duck.tres" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://g7jdykll0iem" path="res://classic_roblox_rubber_duckie_0.png" id="4_1bvp3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1bvp3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_lquwl"]
+sky_material = SubResource("ProceduralSkyMaterial_1bvp3")
+
+[sub_resource type="Environment" id="Environment_7mycd"]
+background_mode = 2
+sky = SubResource("Sky_lquwl")
+tonemap_mode = 2
+
+[sub_resource type="MultiMesh" id="MultiMesh_ig7tw"]
+transform_format = 1
+instance_count = 10
+mesh = ExtResource("2_0xm2m")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0.13941336, 0.13941339, 0.13941336, 1)
+albedo_texture = ExtResource("4_1bvp3")
+uv1_triplanar = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1bvp3"]
+friction = 100.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+size = Vector3(100, 1, 100)
+
+[node name="Node3d" type="Node3D"]
+script = ExtResource("1_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7mycd")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_ig7tw")
+
+[node name="Duck" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ButtonAddDuck" type="Button" parent="CanvasLayer"]
+offset_left = 50.0
+offset_top = 78.0
+offset_right = 140.0
+offset_bottom = 109.0
+theme_override_font_sizes/font_size = 50
+text = "Add Ducks"
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 1098.0
+offset_bottom = 75.0
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "? FPS              ? Ducks"
+
+[node name="Timer" type="Timer" parent="CanvasLayer"]
+wait_time = 0.1
+autostart = true
+ignore_time_scale = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.39290792, -0.62609184, 0.6735224, -0.010138139, 0.7294319, 0.6839783, -0.919522, -0.27556875, 0.2802521, 17.945082, 13.463359, 7.74958)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8529344, 0)
+material_override = SubResource("StandardMaterial3D_lquwl")
+size = Vector3(100, 1, 100)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D"]
+physics_material_override = SubResource("PhysicsMaterial_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D"]
+shape = SubResource("BoxShape3D_1bvp3")
+
+[connection signal="timeout" from="CanvasLayer/Timer" to="." method="_on_timer_timeout"]
